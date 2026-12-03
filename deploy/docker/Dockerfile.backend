@@ -1,0 +1,57 @@
+# syntax=docker/dockerfile:1.7
+#
+# Backend (FastAPI) and Worker (queue owner) share one image.
+#
+# The image sits on top of Dockerfile.runtime, so the same R libraries, Python
+# environments and bcftools the Windows workstation was validated against are
+# present inside the container. This is deliberate: the Linux server must be a
+# rehearsal of the real thing, not a shell that reports every scientific tool
+# as "unavailable".
+#
+# Build order:
+#   docker build -f deploy/docker/Dockerfile.runtime -t igs-platform-runtime:4.6.2 .
+#   docker build -f deploy/docker/Dockerfile.backend -t igs-platform-api:0.1.0 .
+# (or simply `docker compose ... build`, which builds both, in order)
+
+ARG RUNTIME_IMAGE=igs-platform-runtime:4.6.2
+FROM ${RUNTIME_IMAGE}
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PYTHONIOENCODING=utf-8 \
+    OMP_NUM_THREADS=1 \
+    OPENBLAS_NUM_THREADS=1 \
+    MKL_NUM_THREADS=1
+
+WORKDIR /app
+
+# curl is used by the compose health check; the compilers cover any pinned
+# wheel that has no manylinux build for this Python.
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends curl \
+ && rm -rf /var/lib/apt/lists/*
+
+# Application dependencies live in their own environment so they can never
+# shadow the scientific ones (the runtime venvs stay untouched).
+COPY deploy/docker/requirements-docker.txt /tmp/requirements-docker.txt
+RUN set -eux; \
+    python3.11 -m venv /opt/igs/app; \
+    /opt/igs/app/bin/pip install --no-cache-dir --upgrade pip; \
+    /opt/igs/app/bin/pip install --no-cache-dir -r /tmp/requirements-docker.txt; \
+    /opt/igs/app/bin/python -c "import fastapi, uvicorn, numpy, pandas, sklearn, openai; print('app env ok')"
+
+ENV PATH=/opt/igs/app/bin:$PATH
+
+COPY . /app
+
+RUN useradd --create-home --uid 10001 igs \
+ && mkdir -p /app/storage /app/var/jobs /app/var/tmp /data/storage /data/jobs /data/tmp \
+ && chown -R igs:igs /app /data
+
+USER igs
+EXPOSE 8920
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=40s --retries=3 \
+  CMD curl -fsS http://127.0.0.1:8920/api/v1/health || exit 1
+
+CMD ["python", "-m", "backend.serve"]

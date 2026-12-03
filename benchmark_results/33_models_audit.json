@@ -1,0 +1,1088 @@
+{
+  "total_models": 33,
+  "passed": 30,
+  "failed": 3,
+  "records": [
+    {
+      "index": 1,
+      "id": "rrblup",
+      "name": "rrBLUP (Classic R)",
+      "runtime": "R",
+      "worker_file": "worker_rrblup.R",
+      "dependencies": [
+        "ggplot2",
+        "data.table",
+        "rrBLUP"
+      ],
+      "declared_ploidy": [
+        2,
+        4
+      ],
+      "validation_protocol": "native_holdout",
+      "smoke_parameters": {},
+      "status": "PASSED",
+      "run_id": "igsrun_68a45b90358e4f5d8da9ad63361add7b",
+      "seconds": 3.531,
+      "n_evaluated": 12,
+      "pearson_r": 0.2536,
+      "rmse": 2.2675,
+      "receipt_verified": true,
+      "prediction_rows": 12,
+      "predictions_finite": true,
+      "frozen_model_sealed": false,
+      "frozen_info": {},
+      "error": null
+    },
+    {
+      "index": 2,
+      "id": "gblup_r",
+      "name": "GBLUP (Classic R)",
+      "runtime": "R",
+      "worker_file": "worker_gblup.R",
+      "dependencies": [
+        "ggplot2",
+        "data.table",
+        "rrBLUP"
+      ],
+      "declared_ploidy": [
+        2
+      ],
+      "validation_protocol": "native_holdout",
+      "smoke_parameters": {},
+      "status": "PASSED",
+      "run_id": "igsrun_9cf90a52ac5149e2a1956812770a634e",
+      "seconds": 2.703,
+      "n_evaluated": 12,
+      "pearson_r": 0.2536,
+      "rmse": 2.2675,
+      "receipt_verified": true,
+      "prediction_rows": 12,
+      "predictions_finite": true,
+      "frozen_model_sealed": false,
+      "frozen_info": {},
+      "error": null
+    },
+    {
+      "index": 3,
+      "id": "sommer",
+      "name": "Sommer",
+      "runtime": "R",
+      "worker_file": "worker_sommer.R",
+      "dependencies": [
+        "ggplot2",
+        "data.table",
+        "sommer"
+      ],
+      "declared_ploidy": [
+        2
+      ],
+      "validation_protocol": "native_holdout",
+      "smoke_parameters": {
+        "iterations": 1
+      },
+      "status": "PASSED",
+      "run_id": "igsrun_60206fe61c3f43df8cd7ee0c384c5fe6",
+      "seconds": 6.5,
+      "n_evaluated": 12,
+      "pearson_r": 0.4483,
+      "rmse": 1.7422,
+      "receipt_verified": true,
+      "prediction_rows": 12,
+      "predictions_finite": true,
+      "frozen_model_sealed": false,
+      "frozen_info": {},
+      "error": null
+    },
+    {
+      "index": 4,
+      "id": "lasso",
+      "name": "Lasso",
+      "runtime": "R",
+      "worker_file": "worker_lasso.R",
+      "dependencies": [
+        "ggplot2",
+        "data.table",
+        "glmnet"
+      ],
+      "declared_ploidy": [
+        2,
+        4
+      ],
+      "validation_protocol": "native_holdout",
+      "smoke_parameters": {
+        "alpha": 0,
+        "nlambda": 10,
+        "nfolds": 3
+      },
+      "status": "PASSED",
+      "run_id": "igsrun_f653b2b9408b4c62b62fb77ce8f14982",
+      "seconds": 4.375,
+      "n_evaluated": 12,
+      "pearson_r": 0.3411,
+      "rmse": 1.8004,
+      "receipt_verified": true,
+      "prediction_rows": 12,
+      "predictions_finite": true,
+      "frozen_model_sealed": false,
+      "frozen_info": {},
+      "error": null
+    },
+    {
+      "index": 5,
+      "id": "bayesa",
+      "name": "BayesA",
+      "runtime": "R",
+      "worker_file": "worker_bglr_universal.R",
+      "dependencies": [
+        "ggplot2",
+        "data.table",
+        "BGLR"
+      ],
+      "declared_ploidy": [
+        2,
+        4
+      ],
+      "validation_protocol": "native_holdout",
+      "smoke_parameters": {
+        "iterations": 50,
+        "burn_in": 0,
+        "prob_in": 0.001,
+        "df0": 2.01
+      },
+      "status": "PASSED",
+      "run_id": "igsrun_44acba3bcbaa4d2dad5b2f599504a08c",
+      "seconds": 3.735,
+      "n_evaluated": 12,
+      "pearson_r": 0.3287,
+      "rmse": 1.8393,
+      "receipt_verified": true,
+      "prediction_rows": 12,
+      "predictions_finite": true,
+      "frozen_model_sealed": false,
+      "frozen_info": {},
+      "error": null
+    },
+    {
+      "index": 6,
+      "id": "bayesb",
+      "name": "BayesB",
+      "runtime": "R",
+      "worker_file": "worker_bglr_universal.R",
+      "dependencies": [
+        "ggplot2",
+        "data.table",
+        "BGLR"
+      ],
+      "declared_ploidy": [
+        2,
+        4
+      ],
+      "validation_protocol": "native_holdout",
+      "smoke_parameters": {
+        "iterations": 50,
+        "burn_in": 0,
+        "prob_in": 0.001,
+        "df0": 2.01
+      },
+      "status": "PASSED",
+      "run_id": "igsrun_ad1f7845fa044357bedaece3a78343f1",
+      "seconds": 3.547,
+      "n_evaluated": 12,
+      "pearson_r": 0.0183,
+      "rmse": 182.9548,
+      "receipt_verified": true,
+      "prediction_rows": 12,
+      "predictions_finite": true,
+      "frozen_model_sealed": false,
+      "frozen_info": {},
+      "error": null
+    },
+    {
+      "index": 7,
+      "id": "bayesc",
+      "name": "BayesC",
+      "runtime": "R",
+      "worker_file": "worker_bglr_universal.R",
+      "dependencies": [
+        "ggplot2",
+        "data.table",
+        "BGLR"
+      ],
+      "declared_ploidy": [
+        2,
+        4
+      ],
+      "validation_protocol": "native_holdout",
+      "smoke_parameters": {
+        "iterations": 50,
+        "burn_in": 0,
+        "prob_in": 0.001,
+        "df0": 2.01
+      },
+      "status": "PASSED",
+      "run_id": "igsrun_af9dfda31a454bb1a12e0c9eb4e9608f",
+      "seconds": 3.985,
+      "n_evaluated": 12,
+      "pearson_r": 0.1262,
+      "rmse": 13.6813,
+      "receipt_verified": true,
+      "prediction_rows": 12,
+      "predictions_finite": true,
+      "frozen_model_sealed": false,
+      "frozen_info": {},
+      "error": null
+    },
+    {
+      "index": 8,
+      "id": "blasso",
+      "name": "BLASSO",
+      "runtime": "R",
+      "worker_file": "worker_bglr_universal.R",
+      "dependencies": [
+        "ggplot2",
+        "data.table",
+        "BGLR"
+      ],
+      "declared_ploidy": [
+        2,
+        4
+      ],
+      "validation_protocol": "native_holdout",
+      "smoke_parameters": {
+        "iterations": 50,
+        "burn_in": 0,
+        "prob_in": 0.001,
+        "df0": 2.01
+      },
+      "status": "PASSED",
+      "run_id": "igsrun_10205115510e4f8cac17075cef041a12",
+      "seconds": 4.234,
+      "n_evaluated": 12,
+      "pearson_r": 0.4576,
+      "rmse": 1.7168,
+      "receipt_verified": true,
+      "prediction_rows": 12,
+      "predictions_finite": true,
+      "frozen_model_sealed": false,
+      "frozen_info": {},
+      "error": null
+    },
+    {
+      "index": 9,
+      "id": "bl",
+      "name": "BL",
+      "runtime": "R",
+      "worker_file": "worker_bl.R",
+      "dependencies": [
+        "ggplot2",
+        "data.table",
+        "BGLR"
+      ],
+      "declared_ploidy": [
+        2,
+        4
+      ],
+      "validation_protocol": "native_holdout",
+      "smoke_parameters": {
+        "iterations": 50
+      },
+      "status": "FAILED",
+      "seconds": 1.328,
+      "error": "AssertionError: ({'id': 'igsrun_e54104fcca5049ae8bc815e148e213a3', 'state': 'failed', 'input_sha256': '680aab0e6589dda2308590bffe5792fdd1d6fbeb15a7defe2c4cad028bc846b0', 'created_at': '2026-12-01T10:29:43.308910+00:00', 'started_at': '2026-12-01T10:29:43.326056+00:00', 'finished_at': '2026-12-01T10:29:44.430114+00:"
+    },
+    {
+      "index": 10,
+      "id": "brr",
+      "name": "BRR",
+      "runtime": "R",
+      "worker_file": "worker_brr.R",
+      "dependencies": [
+        "ggplot2",
+        "data.table",
+        "BGLR"
+      ],
+      "declared_ploidy": [
+        2,
+        4
+      ],
+      "validation_protocol": "native_holdout",
+      "smoke_parameters": {
+        "iterations": 50
+      },
+      "status": "FAILED",
+      "seconds": 1.172,
+      "error": "AssertionError: ({'id': 'igsrun_5e0cd53bf2844958ac92310ac8612448', 'state': 'failed', 'input_sha256': '13c379262baa59dab9f033f20aaf71206aedf3568859c152c71b7d187554de38', 'created_at': '2026-12-01T10:29:44.563901+00:00', 'started_at': '2026-12-01T10:29:44.575937+00:00', 'finished_at': '2026-12-01T10:29:45.620424+00:"
+    },
+    {
+      "index": 11,
+      "id": "svm",
+      "name": "SVM",
+      "runtime": "R",
+      "worker_file": "worker_svm.R",
+      "dependencies": [
+        "ggplot2",
+        "data.table",
+        "e1071"
+      ],
+      "declared_ploidy": [
+        2,
+        4
+      ],
+      "validation_protocol": "native_holdout",
+      "smoke_parameters": {
+        "cost": 1
+      },
+      "status": "PASSED",
+      "run_id": "igsrun_d9f55fdcb81f4008b27dd0e039f76c9b",
+      "seconds": 2.453,
+      "n_evaluated": 12,
+      "pearson_r": 0.2829,
+      "rmse": 2.2549,
+      "receipt_verified": true,
+      "prediction_rows": 12,
+      "predictions_finite": true,
+      "frozen_model_sealed": false,
+      "frozen_info": {},
+      "error": null
+    },
+    {
+      "index": 12,
+      "id": "rkhs",
+      "name": "RKHS",
+      "runtime": "R",
+      "worker_file": "worker_rkhs.R",
+      "dependencies": [
+        "ggplot2",
+        "data.table",
+        "BGLR"
+      ],
+      "declared_ploidy": [
+        2,
+        4
+      ],
+      "validation_protocol": "native_holdout",
+      "smoke_parameters": {
+        "iterations": 50
+      },
+      "status": "FAILED",
+      "seconds": 1.203,
+      "error": "AssertionError: ({'id': 'igsrun_a9c77da635c44f3bb9683e21ced2f30e', 'state': 'failed', 'input_sha256': '48fc61d29908aad424f5e2410021192577eb5432eaaacc4fdcd60cbf3d9290a4', 'created_at': '2026-12-01T10:29:48.193045+00:00', 'started_at': '2026-12-01T10:29:48.206187+00:00', 'finished_at': '2026-12-01T10:29:49.267906+00:"
+    },
+    {
+      "index": 13,
+      "id": "ridge",
+      "name": "Ridge (Python Fast)",
+      "runtime": "Python",
+      "worker_file": "worker_ridge.py",
+      "dependencies": [
+        "numpy",
+        "pandas",
+        "matplotlib",
+        "sklearn"
+      ],
+      "declared_ploidy": [
+        2,
+        4
+      ],
+      "validation_protocol": "protected_OOF",
+      "smoke_parameters": {
+        "alpha": 1e-06
+      },
+      "status": "PASSED",
+      "run_id": "igsrun_34259e7b40cc40e491e398cb2cee287e",
+      "seconds": 9.328,
+      "n_evaluated": 60,
+      "pearson_r": 0.4416,
+      "rmse": 1.6813,
+      "receipt_verified": true,
+      "prediction_rows": 60,
+      "predictions_finite": true,
+      "frozen_model_sealed": false,
+      "frozen_info": {},
+      "error": null
+    },
+    {
+      "index": 14,
+      "id": "gblup",
+      "name": "GBLUP (Python Engine)",
+      "runtime": "Python",
+      "worker_file": "worker_gblup.py",
+      "dependencies": [
+        "numpy",
+        "pandas",
+        "matplotlib",
+        "sklearn"
+      ],
+      "declared_ploidy": [
+        2
+      ],
+      "validation_protocol": "native_5fold_OOF",
+      "smoke_parameters": {},
+      "status": "PASSED",
+      "run_id": "igsrun_8e935cb9db2742cbaae8cee9d3555cf3",
+      "seconds": 4.422,
+      "n_evaluated": 60,
+      "pearson_r": 0.0828,
+      "rmse": 1.9901,
+      "receipt_verified": true,
+      "prediction_rows": 60,
+      "predictions_finite": true,
+      "frozen_model_sealed": false,
+      "frozen_info": {},
+      "error": null
+    },
+    {
+      "index": 15,
+      "id": "randomforest",
+      "name": "Random Forest",
+      "runtime": "Python",
+      "worker_file": "worker_randomforest.py",
+      "dependencies": [
+        "numpy",
+        "pandas",
+        "matplotlib",
+        "sklearn"
+      ],
+      "declared_ploidy": [
+        2,
+        4
+      ],
+      "validation_protocol": "native_holdout",
+      "smoke_parameters": {
+        "n_estimators": 10
+      },
+      "status": "PASSED",
+      "run_id": "igsrun_97dcfbe842f446af97ccdf382e4b4133",
+      "seconds": 4.64,
+      "n_evaluated": 12,
+      "pearson_r": 0.4639,
+      "rmse": 1.6261,
+      "receipt_verified": true,
+      "prediction_rows": 12,
+      "predictions_finite": true,
+      "frozen_model_sealed": false,
+      "frozen_info": {},
+      "error": null
+    },
+    {
+      "index": 16,
+      "id": "extratrees",
+      "name": "ExtraTrees",
+      "runtime": "Python",
+      "worker_file": "worker_extratrees.py",
+      "dependencies": [
+        "numpy",
+        "pandas",
+        "matplotlib",
+        "sklearn"
+      ],
+      "declared_ploidy": [
+        2,
+        4
+      ],
+      "validation_protocol": "protected_OOF",
+      "smoke_parameters": {
+        "n_estimators": 10
+      },
+      "status": "PASSED",
+      "run_id": "igsrun_5b98bc9e00ad454ca92a5b2ce4317008",
+      "seconds": 4.141,
+      "n_evaluated": 60,
+      "pearson_r": 0.4404,
+      "rmse": 1.7396,
+      "receipt_verified": true,
+      "prediction_rows": 60,
+      "predictions_finite": true,
+      "frozen_model_sealed": false,
+      "frozen_info": {},
+      "error": null
+    },
+    {
+      "index": 17,
+      "id": "xgboost",
+      "name": "XGBoost",
+      "runtime": "Python",
+      "worker_file": "worker_xgboost.py",
+      "dependencies": [
+        "numpy",
+        "pandas",
+        "matplotlib",
+        "sklearn",
+        "xgboost"
+      ],
+      "declared_ploidy": [
+        2,
+        4
+      ],
+      "validation_protocol": "native_holdout",
+      "smoke_parameters": {
+        "n_estimators": 10,
+        "learning_rate": 1e-06,
+        "max_depth": 1
+      },
+      "status": "PASSED",
+      "run_id": "igsrun_a324b13f5dc04f598143b3268385a36f",
+      "seconds": 12.875,
+      "n_evaluated": 12,
+      "pearson_r": 0.7925,
+      "rmse": 1.8192,
+      "receipt_verified": true,
+      "prediction_rows": 12,
+      "predictions_finite": true,
+      "frozen_model_sealed": false,
+      "frozen_info": {},
+      "error": null
+    },
+    {
+      "index": 18,
+      "id": "lightgbm",
+      "name": "LightGBM",
+      "runtime": "Python",
+      "worker_file": "worker_lightgbm.py",
+      "dependencies": [
+        "numpy",
+        "pandas",
+        "matplotlib",
+        "sklearn",
+        "lightgbm"
+      ],
+      "declared_ploidy": [
+        2,
+        4
+      ],
+      "validation_protocol": "native_holdout",
+      "smoke_parameters": {
+        "n_estimators": 10
+      },
+      "status": "PASSED",
+      "run_id": "igsrun_7cdef557d7d1435ba864a3906436744e",
+      "seconds": 6.766,
+      "n_evaluated": 12,
+      "pearson_r": 0.7925,
+      "rmse": 1.5333,
+      "receipt_verified": true,
+      "prediction_rows": 12,
+      "predictions_finite": true,
+      "frozen_model_sealed": false,
+      "frozen_info": {},
+      "error": null
+    },
+    {
+      "index": 19,
+      "id": "catboost",
+      "name": "CatBoost",
+      "runtime": "Python",
+      "worker_file": "worker_catboost.py",
+      "dependencies": [
+        "numpy",
+        "pandas",
+        "matplotlib",
+        "sklearn",
+        "catboost"
+      ],
+      "declared_ploidy": [
+        2,
+        4
+      ],
+      "validation_protocol": "native_holdout",
+      "smoke_parameters": {
+        "n_estimators": 10
+      },
+      "status": "PASSED",
+      "run_id": "igsrun_9b342096476d41679592b5a22e62b9eb",
+      "seconds": 5.015,
+      "n_evaluated": 12,
+      "pearson_r": 0.3352,
+      "rmse": 1.7696,
+      "receipt_verified": true,
+      "prediction_rows": 12,
+      "predictions_finite": true,
+      "frozen_model_sealed": false,
+      "frozen_info": {},
+      "error": null
+    },
+    {
+      "index": 20,
+      "id": "mlpgs",
+      "name": "MLPGS",
+      "runtime": "Python",
+      "worker_file": "worker_mlpgs.py",
+      "dependencies": [
+        "numpy",
+        "pandas",
+        "matplotlib",
+        "sklearn"
+      ],
+      "declared_ploidy": [
+        2,
+        4
+      ],
+      "validation_protocol": "native_holdout",
+      "smoke_parameters": {
+        "epochs": 1
+      },
+      "status": "PASSED",
+      "run_id": "igsrun_2678630fb9464dc79b5d7b87fe7e4010",
+      "seconds": 4.265,
+      "n_evaluated": 12,
+      "pearson_r": 0.3752,
+      "rmse": 24.2369,
+      "receipt_verified": true,
+      "prediction_rows": 12,
+      "predictions_finite": true,
+      "frozen_model_sealed": false,
+      "frozen_info": {},
+      "error": null
+    },
+    {
+      "index": 21,
+      "id": "elasticnet",
+      "name": "ElasticNet",
+      "runtime": "Python",
+      "worker_file": "worker_elasticnet.py",
+      "dependencies": [
+        "numpy",
+        "pandas",
+        "matplotlib",
+        "sklearn"
+      ],
+      "declared_ploidy": [
+        2,
+        4
+      ],
+      "validation_protocol": "protected_OOF",
+      "smoke_parameters": {
+        "alpha": 1e-06,
+        "l1_ratio": 0,
+        "max_iter": 100
+      },
+      "status": "PASSED",
+      "run_id": "igsrun_e4f7eeb164bf4871a65c42b8610e2f8d",
+      "seconds": 4.172,
+      "n_evaluated": 60,
+      "pearson_r": 0.2984,
+      "rmse": 2.322,
+      "receipt_verified": true,
+      "prediction_rows": 60,
+      "predictions_finite": true,
+      "frozen_model_sealed": false,
+      "frozen_info": {},
+      "error": null
+    },
+    {
+      "index": 22,
+      "id": "bfr",
+      "name": "BFR",
+      "runtime": "Python",
+      "worker_file": "worker_bfr.py",
+      "dependencies": [
+        "numpy",
+        "pandas",
+        "matplotlib",
+        "sklearn"
+      ],
+      "declared_ploidy": [
+        2,
+        4
+      ],
+      "validation_protocol": "protected_OOF",
+      "smoke_parameters": {
+        "max_iter": 1,
+        "prior": 1e-08
+      },
+      "status": "PASSED",
+      "run_id": "igsrun_cf06ed4350f24a83870987542b7e4beb",
+      "seconds": 4.891,
+      "n_evaluated": 60,
+      "pearson_r": 0.427,
+      "rmse": 1.7486,
+      "receipt_verified": true,
+      "prediction_rows": 60,
+      "predictions_finite": true,
+      "frozen_model_sealed": false,
+      "frozen_info": {},
+      "error": null
+    },
+    {
+      "index": 23,
+      "id": "pls",
+      "name": "PLS-GS",
+      "runtime": "Python",
+      "worker_file": "worker_pls.py",
+      "dependencies": [
+        "numpy",
+        "pandas",
+        "matplotlib",
+        "sklearn"
+      ],
+      "declared_ploidy": [
+        2,
+        4
+      ],
+      "validation_protocol": "protected_OOF",
+      "smoke_parameters": {
+        "components": 1
+      },
+      "status": "PASSED",
+      "run_id": "igsrun_2c734e8a23b64fe4b1ea641568ff6efb",
+      "seconds": 5.125,
+      "n_evaluated": 60,
+      "pearson_r": 0.5002,
+      "rmse": 1.6228,
+      "receipt_verified": true,
+      "prediction_rows": 60,
+      "predictions_finite": true,
+      "frozen_model_sealed": false,
+      "frozen_info": {},
+      "error": null
+    },
+    {
+      "index": 24,
+      "id": "dnngs",
+      "name": "DNNGS",
+      "runtime": "Python",
+      "worker_file": "worker_dnngs.py",
+      "dependencies": [
+        "numpy",
+        "pandas",
+        "matplotlib",
+        "sklearn",
+        "torch"
+      ],
+      "declared_ploidy": [
+        2,
+        4
+      ],
+      "validation_protocol": "native_holdout",
+      "smoke_parameters": {
+        "epochs": 1,
+        "learning_rate": 1e-06,
+        "hidden_layers": 1,
+        "batch_size": 2,
+        "dropout": 0
+      },
+      "status": "PASSED",
+      "run_id": "igsrun_3abce7b5b95a46079ad507a714a6a1ee",
+      "seconds": 11.453,
+      "n_evaluated": 12,
+      "pearson_r": -0.1796,
+      "rmse": 23.7247,
+      "receipt_verified": true,
+      "prediction_rows": 12,
+      "predictions_finite": true,
+      "frozen_model_sealed": false,
+      "frozen_info": {},
+      "error": null
+    },
+    {
+      "index": 25,
+      "id": "cnngs",
+      "name": "CNN-GS",
+      "runtime": "Python",
+      "worker_file": "worker_cnngs.py",
+      "dependencies": [
+        "numpy",
+        "pandas",
+        "matplotlib",
+        "sklearn",
+        "torch"
+      ],
+      "declared_ploidy": [
+        2,
+        4
+      ],
+      "validation_protocol": "native_holdout",
+      "smoke_parameters": {
+        "epochs": 1
+      },
+      "status": "PASSED",
+      "run_id": "igsrun_3ebaee96e15441679ab2ebe1767e84b9",
+      "seconds": 7.875,
+      "n_evaluated": 12,
+      "pearson_r": 0.0522,
+      "rmse": 22.7362,
+      "receipt_verified": true,
+      "prediction_rows": 12,
+      "predictions_finite": true,
+      "frozen_model_sealed": false,
+      "frozen_info": {},
+      "error": null
+    },
+    {
+      "index": 26,
+      "id": "transformer",
+      "name": "Transformer-GS",
+      "runtime": "Python",
+      "worker_file": "worker_transformer.py",
+      "dependencies": [
+        "numpy",
+        "pandas",
+        "matplotlib",
+        "sklearn",
+        "torch"
+      ],
+      "declared_ploidy": [
+        2,
+        4
+      ],
+      "validation_protocol": "native_holdout",
+      "smoke_parameters": {
+        "epochs": 1
+      },
+      "status": "PASSED",
+      "run_id": "igsrun_61d866aaf3714cf6bdcc79bb1baeeecc",
+      "seconds": 8.735,
+      "n_evaluated": 12,
+      "pearson_r": 0.1156,
+      "rmse": 23.7563,
+      "receipt_verified": true,
+      "prediction_rows": 12,
+      "predictions_finite": true,
+      "frozen_model_sealed": false,
+      "frozen_info": {},
+      "error": null
+    },
+    {
+      "index": 27,
+      "id": "ensemblegs",
+      "name": "EnsembleGS",
+      "runtime": "Python",
+      "worker_file": "worker_ensemblegs.py",
+      "dependencies": [
+        "numpy",
+        "pandas",
+        "matplotlib",
+        "sklearn",
+        "torch"
+      ],
+      "declared_ploidy": [
+        2,
+        4
+      ],
+      "validation_protocol": "native_holdout",
+      "smoke_parameters": {
+        "epochs": 1
+      },
+      "status": "PASSED",
+      "run_id": "igsrun_dbff008a01a8420f8f2b33b118051547",
+      "seconds": 10.125,
+      "n_evaluated": 12,
+      "pearson_r": 0.3977,
+      "rmse": 7.901,
+      "receipt_verified": true,
+      "prediction_rows": 12,
+      "predictions_finite": true,
+      "frozen_model_sealed": false,
+      "frozen_info": {},
+      "error": null
+    },
+    {
+      "index": 28,
+      "id": "graphconvgs",
+      "name": "GraphConvGS",
+      "runtime": "Python",
+      "worker_file": "worker_graphconvgs.py",
+      "dependencies": [
+        "numpy",
+        "pandas",
+        "matplotlib",
+        "sklearn",
+        "torch",
+        "torch_geometric"
+      ],
+      "declared_ploidy": [
+        2,
+        4
+      ],
+      "validation_protocol": "native_holdout",
+      "smoke_parameters": {
+        "epochs": 1
+      },
+      "status": "PASSED",
+      "run_id": "igsrun_1d89a8ea1c5b4d6dbea60753ad826215",
+      "seconds": 12.015,
+      "n_evaluated": 12,
+      "pearson_r": -0.1443,
+      "rmse": 23.6568,
+      "receipt_verified": true,
+      "prediction_rows": 12,
+      "predictions_finite": true,
+      "frozen_model_sealed": false,
+      "frozen_info": {},
+      "error": null
+    },
+    {
+      "index": 29,
+      "id": "graphattngs",
+      "name": "GraphAttnGS",
+      "runtime": "Python",
+      "worker_file": "worker_graphattngs.py",
+      "dependencies": [
+        "numpy",
+        "pandas",
+        "matplotlib",
+        "sklearn",
+        "torch",
+        "torch_geometric"
+      ],
+      "declared_ploidy": [
+        2,
+        4
+      ],
+      "validation_protocol": "native_holdout",
+      "smoke_parameters": {
+        "epochs": 1
+      },
+      "status": "PASSED",
+      "run_id": "igsrun_6a8eb7fe33b940d8b438ffe8771b8cf1",
+      "seconds": 9.969,
+      "n_evaluated": 12,
+      "pearson_r": -0.3427,
+      "rmse": 22.7708,
+      "receipt_verified": true,
+      "prediction_rows": 12,
+      "predictions_finite": true,
+      "frozen_model_sealed": false,
+      "frozen_info": {},
+      "error": null
+    },
+    {
+      "index": 30,
+      "id": "graphsagegs",
+      "name": "GraphSAGEGS",
+      "runtime": "Python",
+      "worker_file": "worker_graphsagegs.py",
+      "dependencies": [
+        "numpy",
+        "pandas",
+        "matplotlib",
+        "sklearn",
+        "torch",
+        "torch_geometric"
+      ],
+      "declared_ploidy": [
+        2,
+        4
+      ],
+      "validation_protocol": "native_holdout",
+      "smoke_parameters": {
+        "epochs": 1
+      },
+      "status": "PASSED",
+      "run_id": "igsrun_cbcdbf7baed741268f531850fd39d89d",
+      "seconds": 9.938,
+      "n_evaluated": 12,
+      "pearson_r": -0.4072,
+      "rmse": 23.9816,
+      "receipt_verified": true,
+      "prediction_rows": 12,
+      "predictions_finite": true,
+      "frozen_model_sealed": false,
+      "frozen_info": {},
+      "error": null
+    },
+    {
+      "index": 31,
+      "id": "graphformer",
+      "name": "GraphFormer",
+      "runtime": "Python",
+      "worker_file": "worker_graphformer.py",
+      "dependencies": [
+        "numpy",
+        "pandas",
+        "matplotlib",
+        "sklearn",
+        "torch",
+        "torch_geometric"
+      ],
+      "declared_ploidy": [
+        2,
+        4
+      ],
+      "validation_protocol": "native_holdout",
+      "smoke_parameters": {
+        "epochs": 1
+      },
+      "status": "PASSED",
+      "run_id": "igsrun_20ab64050ab84992a7d24291dcddc617",
+      "seconds": 9.812,
+      "n_evaluated": 12,
+      "pearson_r": 0.5655,
+      "rmse": 24.2016,
+      "receipt_verified": true,
+      "prediction_rows": 12,
+      "predictions_finite": true,
+      "frozen_model_sealed": false,
+      "frozen_info": {},
+      "error": null
+    },
+    {
+      "index": 32,
+      "id": "deepresblup",
+      "name": "DeepResBLUP",
+      "runtime": "Python",
+      "worker_file": "worker_deepresblup.py",
+      "dependencies": [
+        "numpy",
+        "pandas",
+        "matplotlib",
+        "sklearn",
+        "torch"
+      ],
+      "declared_ploidy": [
+        2,
+        4
+      ],
+      "validation_protocol": "native_holdout",
+      "smoke_parameters": {
+        "epochs": 1
+      },
+      "status": "PASSED",
+      "run_id": "igsrun_e1c20ac433224ea8999490fa1f832741",
+      "seconds": 8.469,
+      "n_evaluated": 12,
+      "pearson_r": -0.106,
+      "rmse": 1.713,
+      "receipt_verified": true,
+      "prediction_rows": 12,
+      "predictions_finite": true,
+      "frozen_model_sealed": false,
+      "frozen_info": {},
+      "error": null
+    },
+    {
+      "index": 33,
+      "id": "deepblup",
+      "name": "DeepBLUP",
+      "runtime": "Python",
+      "worker_file": "worker_deepblup.py",
+      "dependencies": [
+        "numpy",
+        "pandas",
+        "matplotlib",
+        "sklearn",
+        "torch"
+      ],
+      "declared_ploidy": [
+        2,
+        4
+      ],
+      "validation_protocol": "native_holdout",
+      "smoke_parameters": {
+        "epochs": 1
+      },
+      "status": "PASSED",
+      "run_id": "igsrun_3cba119b0ef6476084bfb2af92553245",
+      "seconds": 8.485,
+      "n_evaluated": 12,
+      "pearson_r": -0.4989,
+      "rmse": 23.8311,
+      "receipt_verified": true,
+      "prediction_rows": 12,
+      "predictions_finite": true,
+      "frozen_model_sealed": false,
+      "frozen_info": {},
+      "error": null
+    }
+  ]
+}

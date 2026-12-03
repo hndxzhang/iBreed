@@ -1,0 +1,172 @@
+# syntax=docker/dockerfile:1.7
+#
+# iBreed scientific runtime — the Linux twin of PLATFORM_RUNTIME on Windows.
+#
+# Purpose: the Linux server that ultimately hosts this platform must run the
+# *same* scientific stack the Windows workstation runs, otherwise capabilities
+# silently degrade once the platform moves. This image reproduces, byte for
+# byte in layout, what PLATFORM_RUNTIME provides:
+#
+#   /opt/igs/runtime/r/libraries/{bglr,g4,general,igs,phenotyping}
+#   /opt/igs/runtime/python/{scientific,igs-model,scikit-allel,bioframe,gffutils}
+#   /opt/igs/runtime/tools/bcftools
+#
+# Versions are taken from the Windows install so results are comparable:
+#   R 4.6.2, Python 3.11, bcftools 1.25 / htslib 1.25.
+#
+# Build:  docker build -f deploy/docker/Dockerfile.runtime -t igs-platform-runtime:4.6.2 .
+# (context = the folder holding backend/ and frontend/)
+
+ARG R_VERSION=4.6.2
+
+# ---------------------------------------------------------------------------
+# Stage 1 — a stock CPython 3.11. The Windows runtime is CPython 3.11.9 and
+# every pinned wheel was resolved against it, so we do not let the base distro
+# decide which Python the scientific tools get.
+# ---------------------------------------------------------------------------
+FROM python:3.11-slim-bookworm AS py311
+
+# ---------------------------------------------------------------------------
+# Stage 2 — R 4.6.2 with the five library trees.
+# ---------------------------------------------------------------------------
+FROM rocker/r-ver:${R_VERSION}
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    LANG=C.UTF-8 \
+    LC_ALL=C.UTF-8 \
+    TZ=Asia/Shanghai \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PATH=/usr/local/bin:/opt/igs/runtime/tools/bcftools/bin:$PATH
+
+# System libraries. Runtime libs for the copied CPython are installed by name
+# probe because Ubuntu renamed several of them in the t64 transition; whichever
+# spelling this base image actually ships wins.
+RUN set -eux; \
+    apt-get update; \
+    apt-get install -y --no-install-recommends \
+        build-essential pkg-config autoconf automake libtool \
+        curl ca-certificates xz-utils bzip2 git \
+        libcurl4-openssl-dev libssl-dev libxml2-dev \
+        libfontconfig1-dev libharfbuzz-dev libfribidi-dev \
+        libfreetype6-dev libpng-dev libtiff5-dev libjpeg-dev \
+        libgit2-dev libbz2-dev liblzma-dev zlib1g-dev \
+        libopenblas0; \
+    for p in libgdbm6t64 libgdbm6 libgdbm-compat4t64 libgdbm-compat4 \
+             libreadline8t64 libreadline8 libssl3t64 libssl3 \
+             libncursesw6 libtinfo6 libexpat1 libffi8 libuuid1 \
+             libsqlite3-0 zlib1g libbz2-1.0 liblzma5; do \
+        apt-get install -y --no-install-recommends "$p" || true; \
+    done; \
+    rm -rf /var/lib/apt/lists/*
+
+# --- CPython 3.11 -----------------------------------------------------------
+# Copied additively into /usr/local so the interpreter keeps the prefix it was
+# built with (/usr/local) and does not collide with R's own /usr/local/lib/R.
+COPY --from=py311 /usr/local/bin/python3.11 /usr/local/bin/python3.11
+COPY --from=py311 /usr/local/lib/python3.11 /usr/local/lib/python3.11
+COPY --from=py311 /usr/local/lib/libpython3.11.so.1.0 /usr/local/lib/
+RUN set -eux; \
+    ldconfig; \
+    ln -sf /usr/local/bin/python3.11 /usr/local/bin/python; \
+    ln -sf /usr/local/bin/python3.11 /usr/local/bin/python3; \
+    python3.11 -c "import ssl, sqlite3, lzma, bz2, ctypes, readline, uuid, hashlib; print('cpython', __import__('sys').version)"
+
+# --- Python environment trees ----------------------------------------------
+# Created at build time so the container has no writable site-packages and the
+# interpreter paths match the Linux form of IGS_*_TOOL_PYTHON.
+ENV IGS_RUNTIME_ROOT=/opt/igs/runtime
+RUN mkdir -p /opt/igs/runtime/python /opt/igs/runtime/r/libraries /opt/igs/runtime/tools
+
+# torch/torchvision come from the CPU wheel index: the platform does numeric
+# work, never GPU inference, and the CUDA build would add ~2.5 GB for nothing.
+# The pinned set targets torch==2.12.0 / torchvision==0.27.0.
+COPY deploy/docker/runtime/requirements/ /tmp/req/
+
+RUN set -eux; \
+    python3.11 -m venv /opt/igs/runtime/python/igs-model; \
+    PY=/opt/igs/runtime/python/igs-model/bin; \
+    "$PY/pip" install --no-cache-dir --upgrade pip; \
+    # torch from the CPU wheel index: this platform does numeric work, never GPU
+    # inference, and the CUDA build would add ~2.5 GB for nothing.
+    "$PY/pip" install --no-cache-dir \
+        --index-url https://download.pytorch.org/whl/cpu \
+        torch==2.12.0 torchvision==0.27.0; \
+    # xgboost 3.x declares nvidia-nccl-cu12 on Linux x86_64. NCCL is only used by
+    # distributed multi-GPU training, which this deployment never does, and the
+    # wheel is ~1 GB installed. Keeping the pin out of the requirements file is
+    # what actually prevents it: pip resolves the dependency graph of every
+    # requirement it reads, so merely pre-installing xgboost still pulls NCCL.
+    # Its real requirements, numpy and scipy, are pinned in the same list.
+    grep -vE '^xgboost==' /tmp/req/igs-model.txt > /tmp/req/igs-model.noxgb.txt; \
+    "$PY/pip" install --no-cache-dir -r /tmp/req/igs-model.noxgb.txt; \
+    "$PY/pip" install --no-cache-dir --no-deps xgboost==3.2.0; \
+    if "$PY/pip" show nvidia-nccl-cu12 >/dev/null 2>&1; then \
+        echo "ERROR: nvidia-nccl-cu12 leaked into a CPU-only image" >&2; exit 1; \
+    fi; \
+    "$PY/python" -c "import torch, numpy, sklearn, xgboost, catboost, lightgbm; print('igs-model ok', torch.__version__, numpy.__version__, xgboost.__version__)"
+
+RUN set -eux; \
+    for env in scientific scikit-allel bioframe gffutils; do \
+        python3.11 -m venv "/opt/igs/runtime/python/$env"; \
+        "/opt/igs/runtime/python/$env/bin/pip" install --no-cache-dir --upgrade pip; \
+        "/opt/igs/runtime/python/$env/bin/pip" install --no-cache-dir -r "/tmp/req/$env.txt"; \
+        "/opt/igs/runtime/python/$env/bin/python" -c "import sys; print('$env ok', sys.version.split()[0])"; \
+    done
+
+RUN /opt/igs/runtime/python/scientific/bin/python -c "import numpy, pandas, scipy, sklearn, matplotlib; print('scientific ok')" \
+ && /opt/igs/runtime/python/scikit-allel/bin/python -c "import allel, numpy; print('scikit-allel ok', allel.__version__)" \
+ && /opt/igs/runtime/python/bioframe/bin/python -c "import bioframe, pandas; print('bioframe ok', bioframe.__version__)" \
+ && /opt/igs/runtime/python/gffutils/bin/python -c "import gffutils; print('gffutils ok', gffutils.__version__)"
+
+# --- R library trees --------------------------------------------------------
+COPY deploy/docker/runtime/r-libs/ /tmp/r-libs/
+COPY deploy/docker/runtime/install-r.R /tmp/install-r.R
+
+RUN set -eux; \
+    codename="$(. /etc/os-release && echo "${VERSION_CODENAME:-noble}")"; \
+    export IGS_DISTRO_CODENAME="$codename"; \
+    echo "R package source: packagemanager.posit.co binaries for $codename"; \
+    for lib in general g4 igs bglr phenotyping; do \
+        Rscript /tmp/install-r.R "/opt/igs/runtime/r/libraries/$lib" "/tmp/r-libs/$lib.txt"; \
+    done; \
+    Rscript -e 'for (l in c("general","g4","igs","bglr","phenotyping")) { lib <- file.path("/opt/igs/runtime/r/libraries", l); n <- length(list.files(lib)); cat(sprintf("%-12s %d packages\n", l, n)) }'
+
+# Version report, so a later rebuild can be diffed against r-pins.json.
+RUN Rscript -e 'libs <- file.path("/opt/igs/runtime/r/libraries", c("general","g4","igs","bglr","phenotyping")); for (l in libs) { for (p in list.files(l)) { d <- file.path(l, p, "DESCRIPTION"); if (file.exists(d)) { v <- read.dcf(d, fields="Version")[1,1]; cat(p, v, "\n") } } }' \
+      | sort -u > /opt/igs/runtime/r/PACKAGE_VERSIONS.txt \
+ && wc -l /opt/igs/runtime/r/PACKAGE_VERSIONS.txt
+
+# --- bcftools 1.25 / htslib 1.25 -------------------------------------------
+# Built rather than taken from the distro: Ubuntu ships 1.19 and the platform
+# was validated against 1.25.
+ARG BCFTOOLS_VERSION=1.25
+RUN set -eux; \
+    cd /tmp; \
+    curl -fsSL "https://github.com/samtools/htslib/releases/download/${BCFTOOLS_VERSION}/htslib-${BCFTOOLS_VERSION}.tar.bz2" -o htslib.tar.bz2; \
+    curl -fsSL "https://github.com/samtools/bcftools/releases/download/${BCFTOOLS_VERSION}/bcftools-${BCFTOOLS_VERSION}.tar.bz2" -o bcftools.tar.bz2; \
+    tar -xjf htslib.tar.bz2; tar -xjf bcftools.tar.bz2; \
+    cd "htslib-${BCFTOOLS_VERSION}"; \
+    ./configure --prefix=/opt/igs/runtime/tools/htslib; \
+    make -j"$(nproc)"; make install; \
+    cd "/tmp/bcftools-${BCFTOOLS_VERSION}"; \
+    ./configure --prefix=/opt/igs/runtime/tools/bcftools --with-htslib=/opt/igs/runtime/tools/htslib; \
+    make -j"$(nproc)"; make install; \
+    cd /tmp; rm -rf htslib* bcftools*; \
+    # bcftools links against libhts.so.3, which sits beside the binaries and is
+    # not on the default loader path. Without this the file exists but every
+    # invocation dies with "cannot open shared object file".
+    echo /opt/igs/runtime/tools/htslib/lib > /etc/ld.so.conf.d/igs-htslib.conf; \
+    ldconfig; \
+    /opt/igs/runtime/tools/bcftools/bin/bcftools --version
+
+# --- layout check -----------------------------------------------------------
+# Fails the build if any path the platform's environment contract names is
+# missing, instead of letting the platform discover it at first job.
+COPY deploy/docker/runtime/verify-runtime.sh /opt/igs/runtime/verify-runtime.sh
+RUN chmod +x /opt/igs/runtime/verify-runtime.sh && /opt/igs/runtime/verify-runtime.sh
+
+ENV IGS_RSCRIPT=/usr/local/bin/Rscript
+
+# The runtime is a shared base; the application lives on top of it.
+CMD ["Rscript", "--version"]

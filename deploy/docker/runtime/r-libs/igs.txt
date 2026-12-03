@@ -1,0 +1,9 @@
+Rcpp
+RcppEigen
+e1071
+foreach
+glmnet
+iterators
+proxy
+rrBLUP
+shape

@@ -1,0 +1,36 @@
+# Linux runtime set for the container image.
+# Versions mirror the pinned Windows locks; hashes are intentionally omitted
+# because those locks record Windows wheel digests. Re-lock per platform with:
+#   pip install pip-tools && pip-compile --generate-hashes requirements-docker.in
+numpy==2.4.6
+pandas==3.0.3
+scipy==1.17.1
+scikit-learn==1.9.0
+matplotlib==3.10.9
+psutil==7.2.2
+PyYAML==6.0.3
+
+fastapi==0.136.3
+uvicorn==0.49.0
+pydantic==2.14.2
+httpx==0.28.1
+starlette==1.10.0
+anyio==4.16.0
+
+openai==2.8.1
+distro==1.9.0
+
+openpyxl==3.1.5
+defusedxml==0.7.1
+et-xmlfile==2.0.0
+
+jsonschema==4.23.0
+attrs==26.1.0
+jsonschema-specifications==2025.9.1
+referencing==0.37.0
+rpds-py==2026.9.1
+
+pandera==0.35.0
+typeguard==4.6.0
+typing-inspect==0.9.0
+mypy-extensions==1.2.0

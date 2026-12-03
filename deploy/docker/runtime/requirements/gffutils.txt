@@ -1,0 +1,6 @@
+argcomplete==3.7.2
+argh==0.31.3
+gffutils==0.13
+packaging==26.3
+pyfaidx==0.9.2.2
+simplejson==4.2.0

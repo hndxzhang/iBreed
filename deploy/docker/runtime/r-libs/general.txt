@@ -1,0 +1,4 @@
+AGHmatrix
+Rcpp
+RcppArmadillo
+matrixStats

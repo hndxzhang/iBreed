@@ -1,0 +1,126 @@
+{
+  "dataset": "Selga et al. autotetraploid potato (Mosslunda primary site, 0-4 allele dosage)",
+  "primary_location": "Mosslunda",
+  "dosage_values": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "aghmatrix_4x_G": {
+    "tool": "AGHmatrix 3.0.3\nLicense GPL-3",
+    "n_clones": 668,
+    "n_markers": 10545,
+    "ploidy": 4,
+    "method": "VanRaden (ratio=TRUE, ploidy.correction=TRUE)",
+    "seconds": 9.484,
+    "symmetry_max_error": 0.0,
+    "diag_mean": 0.9052,
+    "diag_min": 0.4784,
+    "diag_max": 2.3297,
+    "offdiag_mean": -0.0014,
+    "offdiag_sd": 0.1425
+  },
+  "cv_protocol": "5-fold CV (seed=42, training-only standardization; identical folds across all models)",
+  "genetic_assumptions_note": "Additive tetraploid dosage encoding (0-4) with polyploid VanRaden G ratio correction; double reduction, dominance, and preferential pairing are not modeled.",
+  "traits": {
+    "TW": {
+      "n": 668,
+      "models": {
+        "GBLUP_4x_AGHmatrix_rrBLUP": {
+          "fold_mean_r": 0.7338,
+          "fold_sd_r": 0.0607,
+          "oof_r": 0.7317,
+          "oof_rmse": 0.3051
+        },
+        "Ridge_4x_dosage": {
+          "fold_mean_r": 0.7362,
+          "fold_sd_r": 0.057,
+          "oof_r": 0.7336,
+          "oof_rmse": 0.3041,
+          "seconds": 1.61
+        },
+        "ExtraTrees_4x_dosage": {
+          "fold_mean_r": 0.7515,
+          "fold_sd_r": 0.0585,
+          "oof_r": 0.7521,
+          "oof_rmse": 0.297,
+          "seconds": 8.61
+        },
+        "RandomForest_4x_dosage": {
+          "fold_mean_r": 0.7457,
+          "fold_sd_r": 0.0594,
+          "oof_r": 0.7467,
+          "oof_rmse": 0.2997,
+          "seconds": 5.88
+        }
+      }
+    },
+    "TN": {
+      "n": 646,
+      "models": {
+        "GBLUP_4x_AGHmatrix_rrBLUP": {
+          "fold_mean_r": 0.7088,
+          "fold_sd_r": 0.0484,
+          "oof_r": 0.7112,
+          "oof_rmse": 2.8879
+        },
+        "Ridge_4x_dosage": {
+          "fold_mean_r": 0.7141,
+          "fold_sd_r": 0.0473,
+          "oof_r": 0.7165,
+          "oof_rmse": 2.8674,
+          "seconds": 1.45
+        },
+        "ExtraTrees_4x_dosage": {
+          "fold_mean_r": 0.7275,
+          "fold_sd_r": 0.0505,
+          "oof_r": 0.7272,
+          "oof_rmse": 2.8246,
+          "seconds": 8.78
+        },
+        "RandomForest_4x_dosage": {
+          "fold_mean_r": 0.7259,
+          "fold_sd_r": 0.0506,
+          "oof_r": 0.7275,
+          "oof_rmse": 2.8284,
+          "seconds": 5.53
+        }
+      }
+    },
+    "ATW": {
+      "n": 646,
+      "models": {
+        "GBLUP_4x_AGHmatrix_rrBLUP": {
+          "fold_mean_r": 0.4222,
+          "fold_sd_r": 0.0711,
+          "oof_r": 0.396,
+          "oof_rmse": 0.0391
+        },
+        "Ridge_4x_dosage": {
+          "fold_mean_r": 0.4228,
+          "fold_sd_r": 0.0686,
+          "oof_r": 0.3972,
+          "oof_rmse": 0.039,
+          "seconds": 1.41
+        },
+        "ExtraTrees_4x_dosage": {
+          "fold_mean_r": 0.3971,
+          "fold_sd_r": 0.1091,
+          "oof_r": 0.3711,
+          "oof_rmse": 0.0395,
+          "seconds": 7.31
+        },
+        "RandomForest_4x_dosage": {
+          "fold_mean_r": 0.3803,
+          "fold_sd_r": 0.1036,
+          "oof_r": 0.3552,
+          "oof_rmse": 0.0398,
+          "seconds": 4.58
+        }
+      }
+    }
+  },
+  "total_seconds": 68.83
+}

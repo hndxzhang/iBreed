@@ -1,0 +1,95 @@
+# iBreed platform — Linux deployment, api + worker + web.
+#
+# The scientific runtime (R 4.6.2, five R library trees, five Python
+# environments, bcftools 1.25) is baked into the backend image by
+# Dockerfile.runtime. Nothing is mounted from the host, so the image that is
+# tested locally is byte-for-byte the image that runs on the server.
+#
+# Build and start from the source root (the folder holding backend/):
+#   docker compose -f deploy/docker/docker-compose.yml build
+#   docker compose -f deploy/docker/docker-compose.yml up -d
+#   open http://localhost:8080
+#
+# The scientific variables (IGS_RSCRIPT, IGS_*_R_LIBRARY, IGS_*_TOOL_PYTHON,
+# IGS_BCFTOOLS) come from runtime.linux.env, which is generated from the
+# Windows RUNTIME/environment.json by runtime/gen-linux-env.py.
+
+name: igs-platform
+
+x-runtime-env: &runtime-env
+  IGS_DEPLOYMENT_MODE: container
+  IGS_API_HOST: 0.0.0.0
+  IGS_API_PORT: "8920"
+  IGS_STORAGE_ROOT: /data/storage
+  IGS_JOB_ROOT: /data/jobs
+  IGS_TEMP_ROOT: /data/tmp
+  # Public visitors bring their own model credentials; the operator's key is
+  # never shipped inside the image. Set to "operator" only for a private
+  # single-user deployment.
+  IGS_MODEL_ACCESS: ${IGS_MODEL_ACCESS:-byok}
+  # Derived from the published port so a different IGS_WEB_PORT does not
+  # silently lock every request out with HOST_FORBIDDEN. A real deployment
+  # still sets both to its external name.
+  IGS_PUBLIC_HOSTS: ${IGS_PUBLIC_HOSTS:-localhost:${IGS_WEB_PORT:-8080},127.0.0.1:${IGS_WEB_PORT:-8080}}
+  IGS_PUBLIC_ORIGINS: ${IGS_PUBLIC_ORIGINS:-http://localhost:${IGS_WEB_PORT:-8080},http://127.0.0.1:${IGS_WEB_PORT:-8080}}
+
+services:
+  api:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile.backend
+    image: ${IGS_IMAGE_PREFIX:-igs-platform}-api:${IGS_IMAGE_TAG:-0.1.0}
+    restart: unless-stopped
+    env_file:
+      - runtime.linux.env
+    environment:
+      <<: *runtime-env
+    volumes:
+      - igs-data:/data
+    networks: [igs]
+
+  worker:
+    image: ${IGS_IMAGE_PREFIX:-igs-platform}-api:${IGS_IMAGE_TAG:-0.1.0}
+    restart: unless-stopped
+    command: ["python", "-m", "worker.supervisor"]
+    # The image's HEALTHCHECK probes port 8920, which only the API serves. The
+    # worker owns the queue and never listens on HTTP, so that probe can only
+    # ever fail. Liveness is reported through /api/v1/health (worker_alive),
+    # which reads the heartbeat the worker writes on every loop.
+    healthcheck:
+      disable: true
+    env_file:
+      - runtime.linux.env
+    environment:
+      <<: *runtime-env
+    volumes:
+      - igs-data:/data
+    depends_on:
+      api:
+        condition: service_healthy
+    networks: [igs]
+
+  web:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile.frontend
+      args:
+        # Empty base = root deployment. A host proxy mounting this under
+        # /ibreed/ passes IGS_WEB_BASE=/ibreed/ so assets resolve there.
+        IGS_WEB_BASE: ${IGS_WEB_BASE:-/}
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-/api/v1}
+    image: ${IGS_IMAGE_PREFIX:-igs-platform}-web:${IGS_IMAGE_TAG:-0.1.0}
+    restart: unless-stopped
+    ports:
+      - "${IGS_WEB_BIND:-0.0.0.0}:${IGS_WEB_PORT:-8080}:80"
+    depends_on:
+      api:
+        condition: service_started
+    networks: [igs]
+
+volumes:
+  igs-data:
+
+networks:
+  igs:
+    driver: bridge
