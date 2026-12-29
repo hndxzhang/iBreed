@@ -1,0 +1,15 @@
+﻿Location_ID,Latitude,Longitude,Date,Time_standard,T2M_C,PRECTOTCORR_mm_per_day,RH2M_percent,Data_role
+POWER_43.07N_89.40W,43.07,-89.4,2014-05-01,LST,6.4,0.84,84.12,external_weather_auxiliary
+POWER_43.07N_89.40W,43.07,-89.4,2014-05-02,LST,8.11,0.92,83.12,external_weather_auxiliary
+POWER_43.07N_89.40W,43.07,-89.4,2014-05-03,LST,10.27,0.03,75.12,external_weather_auxiliary
+POWER_43.07N_89.40W,43.07,-89.4,2014-05-04,LST,7.91,0.0,67.94,external_weather_auxiliary
+POWER_43.07N_89.40W,43.07,-89.4,2014-05-05,LST,7.83,0.05,71.6,external_weather_auxiliary
+POWER_43.07N_89.40W,43.07,-89.4,2014-05-06,LST,9.27,0.0,74.74,external_weather_auxiliary
+POWER_43.07N_89.40W,43.07,-89.4,2014-05-07,LST,14.2,2.9,85.93,external_weather_auxiliary
+POWER_43.07N_89.40W,43.07,-89.4,2014-05-08,LST,19.83,1.26,88.7,external_weather_auxiliary
+POWER_43.07N_89.40W,43.07,-89.4,2014-05-09,LST,15.58,0.8,76.42,external_weather_auxiliary
+POWER_43.07N_89.40W,43.07,-89.4,2014-05-10,LST,13.74,0.0,70.67,external_weather_auxiliary
+POWER_43.07N_89.40W,43.07,-89.4,2014-05-11,LST,17.36,8.9,85.59,external_weather_auxiliary
+POWER_43.07N_89.40W,43.07,-89.4,2014-05-12,LST,21.34,27.15,93.49,external_weather_auxiliary
+POWER_43.07N_89.40W,43.07,-89.4,2014-05-13,LST,12.26,2.42,83.58,external_weather_auxiliary
+POWER_43.07N_89.40W,43.07,-89.4,2014-05-14,LST,9.96,0.41,73.24,external_weather_auxiliary

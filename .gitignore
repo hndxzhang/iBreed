@@ -1,0 +1,14 @@
+# Secrets and runtime state
+.env
+*.env.local
+llm.env
+*.sqlite
+*.sqlite3
+*.db
+storage/
+jobs/
+logs/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

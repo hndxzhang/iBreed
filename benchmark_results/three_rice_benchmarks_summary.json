@@ -1,0 +1,1306 @@
+{
+  "schema_version": "1.0",
+  "platform": "iBreed",
+  "live_url": "http://ibreed.duckdns.org",
+  "repository": "https://github.com/hndxzhang/iBreed",
+  "note": "Aggregated, verifiable benchmark summaries from three published rice studies. No copyrighted raw matrices or manuscript original figures are bundled.",
+  "benchmark_1_gwas_pca": {
+    "title": "Population Structure PCA & Mixed-Model GWAS (Rice Diversity Panel 1)",
+    "citation": "Zhao, K. et al. Genome-wide association mapping reveals a rich genetic architecture of complex traits in Oryza sativa. Nature Communications 2, 467 (2011).",
+    "doi": "10.1038/ncomms1467",
+    "ibreed_modules": [
+      "Data Center (02)",
+      "Genomics (05)",
+      "Genomic Selection (07)"
+    ],
+    "workflow_steps": [
+      "Data Center intake of sativas413.ped/map + RiceDiversity.44K.germplasm.csv + Plant height phenotype with diploid (2x) coding validation and SHA-256 lineage registration.",
+      "Marker QC with per-marker mean imputation for missing calls and minor allele frequency filtering (MAF >= 0.01).",
+      "Standardized SVD PCA on 413 genotyped rice accessions across 6 subpopulations; PC1/PC2 variance and correlation checked against published Supplementary Data 1.",
+      "Q+K linear mixed-model GWAS (top 4 PCs as fixed covariates Q + VanRaden kinship matrix K, REML variance-component estimation / P3D) compared against Naive OLS GWAS on 383 phenotyped accessions."
+    ],
+    "pca": {
+      "n_samples": 413,
+      "n_markers": 36901,
+      "seconds": 2.96,
+      "pc1_var_pct": 34.0,
+      "pc2_var_pct": 9.9,
+      "published_pc1_var_pct": 34.3,
+      "published_pc2_var_pct": 9.8,
+      "r_pc1_vs_published": 1.0,
+      "r_pc2_vs_published": 0.99999,
+      "subpopulation_counts": {
+        "TEJ": 96,
+        "IND": 87,
+        "AUS": 57,
+        "AROMATIC": 14,
+        "TRJ": 97,
+        "ADMIX": 62
+      }
+    },
+    "gwas_plant_height": {
+      "dataset": "Rice_GWAS_Zhao2011 (Original 44K Delivery)",
+      "trait": "Plant height",
+      "n_samples": 383,
+      "n_markers_raw": 36901,
+      "n_markers_valid_maf_ge_0_01": 29166,
+      "seconds": 0.3,
+      "heritability_h2": 0.781,
+      "lambda_gc": 0.935,
+      "bonferroni_neg_log10_p": 5.868,
+      "lead_snp": "id1024159",
+      "lead_chr": 1,
+      "lead_pos_bp": 38111539,
+      "lead_neg_log10_p": 6.2,
+      "sd1_locus_ref_mb": 38.38,
+      "naive_max_neg_log10_p": 30.28,
+      "pearson_r_vs_official_mixed_model_pval": 0.8451
+    }
+  },
+  "benchmark_2_genomic_selection": {
+    "title": "Multi-Model Cross-Language Genomic Selection (EasyGeSe Rice v3)",
+    "citation": "Quesada-Traver, C. et al. EasyGeSe: a user-friendly and comprehensive web tool for genomic selection in breeding. BMC Genomics 26, 953 (2025).",
+    "doi": "10.1186/s12864-025-12129-0",
+    "data_doi": "10.5281/zenodo.15348871",
+    "ibreed_modules": [
+      "Data Center (02)",
+      "Genomic Selection (07)"
+    ],
+    "cv_scheme": "5-repeat x 5-fold cross-validation framework (exact published partition indices; exact per-model split counts recorded below)",
+    "n_markers": 27232,
+    "workflow_steps": [
+      "Data Center intake of EasyGeSe rice v3 genotype matrix (27,232 SNPs) and phenotype table with SHA-256 provenance registration.",
+      "Pre-modeling marker QC and strictly in-fold preprocessing/imputation to avoid train-test leakage.",
+      "Cross-validation using the published 5-fold / 5-repeat partition scheme (per-model evaluated split count n_splits is explicitly reported for every engine).",
+      "Execution across 10 R/Python GS engines (Parametric: BayesA, BayesB, BayesC, BL, BRR, GBLUP; Semi-parametric: RKHS; Non-parametric: LightGBM, RF, XGBoost) reporting out-of-fold Pearson correlation (r) and per-split runtime."
+    ],
+    "traits": {
+      "Plant_height": {
+        "n_samples": 352,
+        "n_markers": 27232,
+        "models": [
+          {
+            "model": "XGBoost",
+            "group": "Non-parametric",
+            "n_splits": 15,
+            "mean_r": 0.6637,
+            "sd_r": 0.0703,
+            "median_r": 0.6699,
+            "min_r": 0.5281,
+            "max_r": 0.775,
+            "avg_seconds_per_split": 4.45
+          },
+          {
+            "model": "RKHS",
+            "group": "Semi-parametric",
+            "n_splits": 25,
+            "mean_r": 0.6064,
+            "sd_r": 0.0455,
+            "median_r": 0.6048,
+            "min_r": 0.5229,
+            "max_r": 0.6986,
+            "avg_seconds_per_split": 0.02
+          },
+          {
+            "model": "RF",
+            "group": "Non-parametric",
+            "n_splits": 15,
+            "mean_r": 0.6481,
+            "sd_r": 0.0664,
+            "median_r": 0.6544,
+            "min_r": 0.5288,
+            "max_r": 0.7549,
+            "avg_seconds_per_split": 0.23
+          },
+          {
+            "model": "LightGBM",
+            "group": "Non-parametric",
+            "n_splits": 15,
+            "mean_r": 0.6484,
+            "sd_r": 0.076,
+            "median_r": 0.655,
+            "min_r": 0.5294,
+            "max_r": 0.7587,
+            "avg_seconds_per_split": 3.02
+          },
+          {
+            "model": "GBLUP",
+            "group": "Parametric",
+            "n_splits": 25,
+            "mean_r": 0.6261,
+            "sd_r": 0.0474,
+            "median_r": 0.6205,
+            "min_r": 0.5334,
+            "max_r": 0.7266,
+            "avg_seconds_per_split": 0.02
+          },
+          {
+            "model": "BRR",
+            "group": "Parametric",
+            "n_splits": 5,
+            "mean_r": 0.6446,
+            "sd_r": 0.0375,
+            "median_r": 0.6351,
+            "min_r": 0.6106,
+            "max_r": 0.6951,
+            "avg_seconds_per_split": 11.77
+          },
+          {
+            "model": "BL",
+            "group": "Parametric",
+            "n_splits": 5,
+            "mean_r": 0.6449,
+            "sd_r": 0.0395,
+            "median_r": 0.6484,
+            "min_r": 0.6077,
+            "max_r": 0.7034,
+            "avg_seconds_per_split": 15.19
+          },
+          {
+            "model": "BayesC",
+            "group": "Parametric",
+            "n_splits": 5,
+            "mean_r": 0.6369,
+            "sd_r": 0.0443,
+            "median_r": 0.6449,
+            "min_r": 0.5844,
+            "max_r": 0.6937,
+            "avg_seconds_per_split": 15.01
+          },
+          {
+            "model": "BayesB",
+            "group": "Parametric",
+            "n_splits": 5,
+            "mean_r": 0.6537,
+            "sd_r": 0.0386,
+            "median_r": 0.6454,
+            "min_r": 0.6159,
+            "max_r": 0.711,
+            "avg_seconds_per_split": 19.05
+          },
+          {
+            "model": "BayesA",
+            "group": "Parametric",
+            "n_splits": 5,
+            "mean_r": 0.6464,
+            "sd_r": 0.0334,
+            "median_r": 0.6476,
+            "min_r": 0.6142,
+            "max_r": 0.6978,
+            "avg_seconds_per_split": 15.38
+          }
+        ]
+      },
+      "Flowering_time_at_Faridpur": {
+        "n_samples": 281,
+        "n_markers": 27232,
+        "models": [
+          {
+            "model": "XGBoost",
+            "group": "Non-parametric",
+            "n_splits": 25,
+            "mean_r": 0.4274,
+            "sd_r": 0.1139,
+            "median_r": 0.4446,
+            "min_r": 0.214,
+            "max_r": 0.6122,
+            "avg_seconds_per_split": 3.53
+          },
+          {
+            "model": "RKHS",
+            "group": "Semi-parametric",
+            "n_splits": 25,
+            "mean_r": 0.3693,
+            "sd_r": 0.1046,
+            "median_r": 0.3698,
+            "min_r": 0.1644,
+            "max_r": 0.6086,
+            "avg_seconds_per_split": 0.04
+          },
+          {
+            "model": "RF",
+            "group": "Non-parametric",
+            "n_splits": 25,
+            "mean_r": 0.3952,
+            "sd_r": 0.0956,
+            "median_r": 0.3772,
+            "min_r": 0.2085,
+            "max_r": 0.6166,
+            "avg_seconds_per_split": 0.24
+          },
+          {
+            "model": "LightGBM",
+            "group": "Non-parametric",
+            "n_splits": 25,
+            "mean_r": 0.3896,
+            "sd_r": 0.1055,
+            "median_r": 0.3988,
+            "min_r": 0.1901,
+            "max_r": 0.5976,
+            "avg_seconds_per_split": 2.29
+          },
+          {
+            "model": "GBLUP",
+            "group": "Parametric",
+            "n_splits": 25,
+            "mean_r": 0.3827,
+            "sd_r": 0.1032,
+            "median_r": 0.3898,
+            "min_r": 0.1618,
+            "max_r": 0.6033,
+            "avg_seconds_per_split": 0.04
+          },
+          {
+            "model": "BRR",
+            "group": "Parametric",
+            "n_splits": 25,
+            "mean_r": 0.3854,
+            "sd_r": 0.1125,
+            "median_r": 0.396,
+            "min_r": 0.1499,
+            "max_r": 0.6314,
+            "avg_seconds_per_split": 13.69
+          },
+          {
+            "model": "BL",
+            "group": "Parametric",
+            "n_splits": 25,
+            "mean_r": 0.3743,
+            "sd_r": 0.1084,
+            "median_r": 0.3674,
+            "min_r": 0.1648,
+            "max_r": 0.6335,
+            "avg_seconds_per_split": 25.44
+          },
+          {
+            "model": "BayesC",
+            "group": "Parametric",
+            "n_splits": 25,
+            "mean_r": 0.3746,
+            "sd_r": 0.1057,
+            "median_r": 0.3839,
+            "min_r": 0.1637,
+            "max_r": 0.6057,
+            "avg_seconds_per_split": 16.3
+          },
+          {
+            "model": "BayesB",
+            "group": "Parametric",
+            "n_splits": 25,
+            "mean_r": 0.3807,
+            "sd_r": 0.1069,
+            "median_r": 0.3825,
+            "min_r": 0.1471,
+            "max_r": 0.6066,
+            "avg_seconds_per_split": 19.56
+          },
+          {
+            "model": "BayesA",
+            "group": "Parametric",
+            "n_splits": 25,
+            "mean_r": 0.3728,
+            "sd_r": 0.1102,
+            "median_r": 0.3665,
+            "min_r": 0.1294,
+            "max_r": 0.6144,
+            "avg_seconds_per_split": 16.4
+          }
+        ]
+      }
+    },
+    "runtime_scaling": {
+      "BayesA": [
+        {
+          "points_m": 9.59,
+          "seconds": 15.89
+        },
+        {
+          "points_m": 9.59,
+          "seconds": 14.27
+        },
+        {
+          "points_m": 9.59,
+          "seconds": 14.98
+        },
+        {
+          "points_m": 9.59,
+          "seconds": 16.53
+        },
+        {
+          "points_m": 9.59,
+          "seconds": 15.22
+        },
+        {
+          "points_m": 2.4,
+          "seconds": 3.52
+        },
+        {
+          "points_m": 2.4,
+          "seconds": 4.07
+        },
+        {
+          "points_m": 4.79,
+          "seconds": 8.43
+        },
+        {
+          "points_m": 4.79,
+          "seconds": 7.86
+        },
+        {
+          "points_m": 7.19,
+          "seconds": 11.83
+        },
+        {
+          "points_m": 7.19,
+          "seconds": 12.05
+        }
+      ],
+      "BayesB": [
+        {
+          "points_m": 9.59,
+          "seconds": 20.61
+        },
+        {
+          "points_m": 9.59,
+          "seconds": 19.22
+        },
+        {
+          "points_m": 9.59,
+          "seconds": 18.08
+        },
+        {
+          "points_m": 9.59,
+          "seconds": 18.51
+        },
+        {
+          "points_m": 9.59,
+          "seconds": 18.83
+        },
+        {
+          "points_m": 2.4,
+          "seconds": 4.61
+        },
+        {
+          "points_m": 2.4,
+          "seconds": 5.27
+        },
+        {
+          "points_m": 4.79,
+          "seconds": 9.51
+        },
+        {
+          "points_m": 4.79,
+          "seconds": 9.36
+        },
+        {
+          "points_m": 7.19,
+          "seconds": 14.4
+        },
+        {
+          "points_m": 7.19,
+          "seconds": 13.77
+        }
+      ],
+      "BayesC": [
+        {
+          "points_m": 9.59,
+          "seconds": 14.5
+        },
+        {
+          "points_m": 9.59,
+          "seconds": 14.63
+        },
+        {
+          "points_m": 9.59,
+          "seconds": 15.73
+        },
+        {
+          "points_m": 9.59,
+          "seconds": 15.52
+        },
+        {
+          "points_m": 9.59,
+          "seconds": 14.67
+        },
+        {
+          "points_m": 2.4,
+          "seconds": 4.73
+        },
+        {
+          "points_m": 2.4,
+          "seconds": 3.83
+        },
+        {
+          "points_m": 4.79,
+          "seconds": 7.69
+        },
+        {
+          "points_m": 4.79,
+          "seconds": 7.69
+        },
+        {
+          "points_m": 7.19,
+          "seconds": 11.8
+        },
+        {
+          "points_m": 7.19,
+          "seconds": 11.23
+        }
+      ],
+      "BL": [
+        {
+          "points_m": 9.59,
+          "seconds": 15.22
+        },
+        {
+          "points_m": 9.59,
+          "seconds": 15.23
+        },
+        {
+          "points_m": 9.59,
+          "seconds": 15.19
+        },
+        {
+          "points_m": 9.59,
+          "seconds": 15.14
+        },
+        {
+          "points_m": 9.59,
+          "seconds": 15.17
+        },
+        {
+          "points_m": 2.4,
+          "seconds": 4.47
+        },
+        {
+          "points_m": 2.4,
+          "seconds": 4.16
+        },
+        {
+          "points_m": 4.79,
+          "seconds": 8.32
+        },
+        {
+          "points_m": 4.79,
+          "seconds": 8.21
+        },
+        {
+          "points_m": 7.19,
+          "seconds": 12.13
+        },
+        {
+          "points_m": 7.19,
+          "seconds": 12.23
+        }
+      ],
+      "BRR": [
+        {
+          "points_m": 9.59,
+          "seconds": 11.36
+        },
+        {
+          "points_m": 9.59,
+          "seconds": 11.69
+        },
+        {
+          "points_m": 9.59,
+          "seconds": 12.05
+        },
+        {
+          "points_m": 9.59,
+          "seconds": 12.23
+        },
+        {
+          "points_m": 9.59,
+          "seconds": 11.53
+        },
+        {
+          "points_m": 2.4,
+          "seconds": 3.39
+        },
+        {
+          "points_m": 2.4,
+          "seconds": 3.14
+        },
+        {
+          "points_m": 4.79,
+          "seconds": 6.04
+        },
+        {
+          "points_m": 4.79,
+          "seconds": 5.96
+        },
+        {
+          "points_m": 7.19,
+          "seconds": 9.3
+        },
+        {
+          "points_m": 7.19,
+          "seconds": 9.11
+        }
+      ],
+      "GBLUP": [
+        {
+          "points_m": 2.4,
+          "seconds": 0.0648
+        },
+        {
+          "points_m": 2.4,
+          "seconds": 0.0505
+        },
+        {
+          "points_m": 2.4,
+          "seconds": 0.1275
+        },
+        {
+          "points_m": 4.79,
+          "seconds": 0.0751
+        },
+        {
+          "points_m": 4.79,
+          "seconds": 0.0862
+        },
+        {
+          "points_m": 4.79,
+          "seconds": 0.0803
+        },
+        {
+          "points_m": 7.19,
+          "seconds": 0.1019
+        },
+        {
+          "points_m": 7.19,
+          "seconds": 0.1262
+        },
+        {
+          "points_m": 7.19,
+          "seconds": 0.1102
+        },
+        {
+          "points_m": 9.59,
+          "seconds": 0.1708
+        },
+        {
+          "points_m": 9.59,
+          "seconds": 0.132
+        },
+        {
+          "points_m": 9.59,
+          "seconds": 0.1219
+        }
+      ],
+      "LightGBM": [
+        {
+          "points_m": 2.4,
+          "seconds": 0.7989
+        },
+        {
+          "points_m": 2.4,
+          "seconds": 0.7301
+        },
+        {
+          "points_m": 2.4,
+          "seconds": 0.7623
+        },
+        {
+          "points_m": 4.79,
+          "seconds": 1.577
+        },
+        {
+          "points_m": 4.79,
+          "seconds": 1.5499
+        },
+        {
+          "points_m": 4.79,
+          "seconds": 1.5417
+        },
+        {
+          "points_m": 7.19,
+          "seconds": 2.5338
+        },
+        {
+          "points_m": 7.19,
+          "seconds": 1.811
+        },
+        {
+          "points_m": 7.19,
+          "seconds": 1.8481
+        },
+        {
+          "points_m": 9.59,
+          "seconds": 2.5593
+        },
+        {
+          "points_m": 9.59,
+          "seconds": 2.7289
+        },
+        {
+          "points_m": 9.59,
+          "seconds": 2.7789
+        }
+      ],
+      "RF": [
+        {
+          "points_m": 2.4,
+          "seconds": 0.1923
+        },
+        {
+          "points_m": 2.4,
+          "seconds": 0.1517
+        },
+        {
+          "points_m": 2.4,
+          "seconds": 0.1486
+        },
+        {
+          "points_m": 4.79,
+          "seconds": 0.1828
+        },
+        {
+          "points_m": 4.79,
+          "seconds": 0.1635
+        },
+        {
+          "points_m": 4.79,
+          "seconds": 0.1682
+        },
+        {
+          "points_m": 7.19,
+          "seconds": 0.1942
+        },
+        {
+          "points_m": 7.19,
+          "seconds": 0.193
+        },
+        {
+          "points_m": 7.19,
+          "seconds": 0.2369
+        },
+        {
+          "points_m": 9.59,
+          "seconds": 0.2415
+        },
+        {
+          "points_m": 9.59,
+          "seconds": 0.241
+        },
+        {
+          "points_m": 9.59,
+          "seconds": 0.2089
+        }
+      ],
+      "RKHS": [
+        {
+          "points_m": 2.4,
+          "seconds": 0.0521
+        },
+        {
+          "points_m": 2.4,
+          "seconds": 0.0331
+        },
+        {
+          "points_m": 2.4,
+          "seconds": 0.051
+        },
+        {
+          "points_m": 4.79,
+          "seconds": 0.0522
+        },
+        {
+          "points_m": 4.79,
+          "seconds": 0.0571
+        },
+        {
+          "points_m": 4.79,
+          "seconds": 0.0524
+        },
+        {
+          "points_m": 7.19,
+          "seconds": 0.0819
+        },
+        {
+          "points_m": 7.19,
+          "seconds": 0.0894
+        },
+        {
+          "points_m": 7.19,
+          "seconds": 0.0857
+        },
+        {
+          "points_m": 9.59,
+          "seconds": 0.1061
+        },
+        {
+          "points_m": 9.59,
+          "seconds": 0.105
+        },
+        {
+          "points_m": 9.59,
+          "seconds": 0.0994
+        }
+      ],
+      "XGBoost": [
+        {
+          "points_m": 2.4,
+          "seconds": 0.3346
+        },
+        {
+          "points_m": 2.4,
+          "seconds": 0.2504
+        },
+        {
+          "points_m": 2.4,
+          "seconds": 0.2404
+        },
+        {
+          "points_m": 4.79,
+          "seconds": 0.4337
+        },
+        {
+          "points_m": 4.79,
+          "seconds": 0.4475
+        },
+        {
+          "points_m": 4.79,
+          "seconds": 0.4424
+        },
+        {
+          "points_m": 7.19,
+          "seconds": 0.6486
+        },
+        {
+          "points_m": 7.19,
+          "seconds": 0.6198
+        },
+        {
+          "points_m": 7.19,
+          "seconds": 0.6051
+        },
+        {
+          "points_m": 9.59,
+          "seconds": 4.4225
+        },
+        {
+          "points_m": 9.59,
+          "seconds": 4.4364
+        },
+        {
+          "points_m": 9.59,
+          "seconds": 4.4495
+        }
+      ]
+    }
+  },
+  "benchmark_3_qtl_gene_mining": {
+    "title": "Multi-Trait QTL Interval Mapping, Gene-Structure Reconstruction & GO/KEGG ORA",
+    "citation": "Yang, J. et al. Rice pan-genome / multi-trait QTL analysis. Nature Communications 16, 3171 (2025).",
+    "doi": "10.1038/s41467-025-58081-1",
+    "ibreed_modules": [
+      "Data Center (02)",
+      "Gene Discovery (06)"
+    ],
+    "workflow_steps": [
+      "Data Center intake of 156 multi-trait rice QTL intervals (0-based half-open coordinates), MSU7 reference gene models (55,801 genes, GFF3), and GO/KEGG annotation tables.",
+      "Two-tier bioframe (v0.7.2) interval-to-gene overlap mapping: Tier 1 UI-quota lead windows (qGW10-2, qGL11-1; 1,375 annotation rows) and Tier 2 genome-wide audit (156 QTLs x 55,801 genes).",
+      "gffutils (v0.13) SQLite GFF3 database indexing (7,670 gene records around lead windows) and exact UTR/CDS/intron coordinate reconstruction for GW10.2 and GL11.",
+      "SciPy hypergeometric over-representation analysis (ORA) with Benjamini-Hochberg FDR correction on GO and KEGG terms, cross-checked against R phyper."
+    ],
+    "qtl_summary": {
+      "total_qtls": 156,
+      "trait_counts": {
+        "Grain width": 32,
+        "Grain length": 51,
+        "Thousand-grain weight": 51,
+        "Plant height": 17,
+        "Days to heading": 4,
+        "Panicle number": 1
+      },
+      "pleiotropic_hotspots": 35,
+      "pairs_by_chr": [
+        1673,
+        578,
+        2154,
+        940,
+        1649,
+        721,
+        1650,
+        657,
+        1420,
+        655,
+        432,
+        369
+      ],
+      "pairs_by_chr_trait": {
+        "GW": [
+          134,
+          148,
+          181,
+          141,
+          585,
+          183,
+          433,
+          456,
+          434,
+          198,
+          114,
+          116
+        ],
+        "GL": [
+          347,
+          55,
+          1297,
+          426,
+          352,
+          185,
+          518,
+          54,
+          199,
+          237,
+          123,
+          127
+        ],
+        "TGW": [
+          360,
+          318,
+          423,
+          184,
+          510,
+          199,
+          560,
+          147,
+          694,
+          124,
+          195,
+          126
+        ],
+        "PH": [
+          758,
+          57,
+          172,
+          111,
+          202,
+          73,
+          139,
+          0,
+          93,
+          0,
+          0,
+          0
+        ],
+        "DTH": [
+          74,
+          0,
+          81,
+          0,
+          0,
+          81,
+          0,
+          0,
+          0,
+          96,
+          0,
+          0
+        ],
+        "PN": [
+          0,
+          0,
+          0,
+          78,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "tier1_lead_windows": {
+      "interval_overlap_bioframe": {
+        "passed_strict_platform_parser": true,
+        "input_annotation_rows": 1375,
+        "input_annotation_bytes": 76744,
+        "platform_hits": 124,
+        "truth_hits": 124,
+        "exact_match_100pct_including_overlap_bp": true,
+        "gw10_2_paper_candidates_recovered": {
+          "LOC_Os10g37280": true,
+          "LOC_Os10g37640": true
+        },
+        "gl11_1_paper_candidates_recovered": {
+          "LOC_Os11g05480": true,
+          "LOC_Os11g05552": true,
+          "LOC_Os11g05570": true,
+          "LOC_Os11g05640": true,
+          "LOC_Os11g05930": true
+        },
+        "tool_version": "0.7.2",
+        "seconds": 0.656
+      },
+      "gff3_annotation_gffutils": {
+        "passed_strict_platform_parser": true,
+        "gff3_gene_records": 7670,
+        "gff3_bytes": 1099317,
+        "queried_genes": 124,
+        "matched_genes": 124,
+        "unmatched_genes": 0,
+        "GW10_2_exact_coords": {
+          "gene_id": "LOC_Os10g37640",
+          "chrom": "Chr10",
+          "start1": 20140647,
+          "end1": 20144863,
+          "strand": "-"
+        },
+        "GL11_exact_coords": {
+          "gene_id": "LOC_Os11g05930",
+          "chrom": "Chr11",
+          "start1": 2788996,
+          "end1": 2793735,
+          "strand": "+"
+        },
+        "tool_version": "0.13",
+        "seconds": 0.203
+      },
+      "ora_enrichment_kegg_lead_windows": {
+        "passed_strict_platform_parser": true,
+        "query_genes": 103,
+        "background_genes": 2258,
+        "mapping_rows": 4626,
+        "tested_terms": 118,
+        "terms_with_hits": 8,
+        "top_5_terms": [
+          {
+            "term_id": "ko00400",
+            "term_name": "Phenylalanine, tyrosine and tryptophan biosynthesis",
+            "K": 58,
+            "k": 1,
+            "p": 0.935659,
+            "q": 1.0,
+            "hit_genes": [
+              "LOC_Os10g37980"
+            ]
+          },
+          {
+            "term_id": "ko00230",
+            "term_name": "Purine metabolism",
+            "K": 158,
+            "k": 1,
+            "p": 0.999525,
+            "q": 1.0,
+            "hit_genes": [
+              "LOC_Os10g37500"
+            ]
+          },
+          {
+            "term_id": "ko00500",
+            "term_name": "Starch and sucrose metabolism",
+            "K": 208,
+            "k": 1,
+            "p": 0.999963,
+            "q": 1.0,
+            "hit_genes": [
+              "LOC_Os10g37660"
+            ]
+          },
+          {
+            "term_id": "ko04151",
+            "term_name": "PI3K-Akt signaling pathway",
+            "K": 217,
+            "k": 1,
+            "p": 0.999977,
+            "q": 1.0,
+            "hit_genes": [
+              "LOC_Os11g05630"
+            ]
+          },
+          {
+            "term_id": "ko04714",
+            "term_name": "Thermogenesis",
+            "K": 217,
+            "k": 1,
+            "p": 0.999977,
+            "q": 1.0,
+            "hit_genes": [
+              "LOC_Os11g05630"
+            ]
+          }
+        ],
+        "seconds": 0.047
+      },
+      "gene_track_visualization": {
+        "qGW10-2": {
+          "genes_in_window": 63,
+          "svg": "F:\\iGS_WEB_PROJECT\\research\\paper\\yang2025_reproduction\\platform_outputs\\track_qGW10-2\\gene-view.svg",
+          "png": "F:\\iGS_WEB_PROJECT\\research\\paper\\yang2025_reproduction\\platform_outputs\\track_qGW10-2\\gene-view.png",
+          "matplotlib_version": "3.10.9",
+          "seconds": 1.203
+        },
+        "qGL11-1": {
+          "genes_in_window": 61,
+          "svg": "F:\\iGS_WEB_PROJECT\\research\\paper\\yang2025_reproduction\\platform_outputs\\track_qGL11-1\\gene-view.svg",
+          "png": "F:\\iGS_WEB_PROJECT\\research\\paper\\yang2025_reproduction\\platform_outputs\\track_qGL11-1\\gene-view.png",
+          "matplotlib_version": "3.10.9",
+          "seconds": 1.141
+        }
+      }
+    },
+    "tier2_full_genome": {
+      "full_156_qtls_x_55801_genes_bioframe": {
+        "qtl_intervals": 156,
+        "msu7_genes": 55801,
+        "platform_pairs": 12898,
+        "truth_pairs": 12898,
+        "unique_hit_genes": 10060,
+        "exact_match_100pct_all_12898_pairs_and_overlap_bp": true,
+        "missing_vs_truth": 0,
+        "extra_vs_truth": 0,
+        "seconds": 0.938,
+        "quota_blocker_in_current_ui": "parsers.py currently caps annotation at 5,000 rows / 256 KB (data has 55,801 rows / 4.76 MB)"
+      },
+      "full_156_qtls_go_ora_scipy": {
+        "query_genes": 7539,
+        "background_genes": 38864,
+        "mapping_rows": 41716,
+        "tested_terms": 1712,
+        "significant_q_0_05": 3,
+        "top_8_terms": [
+          {
+            "term_id": "GO:0035556",
+            "term_name": "intracellular signal transduction",
+            "K": 19,
+            "k": 13,
+            "fold": 3.53,
+            "p": 4.526e-06,
+            "q": 0.007749
+          },
+          {
+            "term_id": "GO:0009733",
+            "term_name": "response to auxin",
+            "K": 60,
+            "k": 26,
+            "fold": 2.23,
+            "p": 1.936e-05,
+            "q": 0.01641
+          },
+          {
+            "term_id": "GO:0003677",
+            "term_name": "DNA binding",
+            "K": 1219,
+            "k": 293,
+            "fold": 1.24,
+            "p": 2.875e-05,
+            "q": 0.01641
+          },
+          {
+            "term_id": "GO:0004869",
+            "term_name": "cysteine-type endopeptidase inhibitor activity",
+            "K": 15,
+            "k": 9,
+            "fold": 3.09,
+            "p": 0.0006183,
+            "q": 0.2646
+          },
+          {
+            "term_id": "GO:0008081",
+            "term_name": "phosphoric diester hydrolase activity",
+            "K": 25,
+            "k": 12,
+            "fold": 2.47,
+            "p": 0.001159,
+            "q": 0.3028
+          },
+          {
+            "term_id": "GO:0004097",
+            "term_name": "catechol oxidase activity",
+            "K": 4,
+            "k": 4,
+            "fold": 5.16,
+            "p": 0.001415,
+            "q": 0.3028
+          },
+          {
+            "term_id": "GO:0005337",
+            "term_name": "nucleoside transmembrane transporter activity",
+            "K": 4,
+            "k": 4,
+            "fold": 5.16,
+            "p": 0.001415,
+            "q": 0.3028
+          },
+          {
+            "term_id": "GO:1901642",
+            "term_name": "nucleoside transmembrane transport",
+            "K": 4,
+            "k": 4,
+            "fold": 5.16,
+            "p": 0.001415,
+            "q": 0.3028
+          }
+        ],
+        "seconds": 0.11,
+        "quota_blocker_in_current_ui": "enrichment/parsers.py currently caps query<=128, bg<=5,000, sets<=20,000"
+      },
+      "full_156_qtls_kegg_ora_scipy": {
+        "query_genes": 7539,
+        "background_genes": 38864,
+        "mapping_rows": 4626,
+        "tested_terms": 118,
+        "significant_q_0_05": 0,
+        "top_5_terms": [
+          {
+            "term_id": "ko00040",
+            "term_name": "Pentose and glucuronate interconversions",
+            "K": 64,
+            "k": 19,
+            "fold": 1.53,
+            "p": 0.03168,
+            "q": 1.0
+          },
+          {
+            "term_id": "ko00350",
+            "term_name": "Tyrosine metabolism",
+            "K": 19,
+            "k": 7,
+            "fold": 1.9,
+            "p": 0.05864,
+            "q": 1.0
+          },
+          {
+            "term_id": "ko00380",
+            "term_name": "Tryptophan metabolism",
+            "K": 16,
+            "k": 6,
+            "fold": 1.93,
+            "p": 0.07209,
+            "q": 1.0
+          },
+          {
+            "term_id": "ko00940",
+            "term_name": "Phenylpropanoid biosynthesis",
+            "K": 156,
+            "k": 38,
+            "fold": 1.26,
+            "p": 0.0738,
+            "q": 1.0
+          },
+          {
+            "term_id": "ko00600",
+            "term_name": "Sphingolipid metabolism",
+            "K": 36,
+            "k": 11,
+            "fold": 1.58,
+            "p": 0.0743,
+            "q": 1.0
+          }
+        ],
+        "seconds": 0.015
+      }
+    },
+    "gene_structures": {
+      "GW10.2": {
+        "gene_id": "LOC_Os10g37640",
+        "transcript_id": "LOC_Os10g37640.1",
+        "strand": "-",
+        "gene_start": 20140647,
+        "gene_end": 20144863,
+        "cds": [
+          [
+            20140872,
+            20141749
+          ],
+          [
+            20142341,
+            20142382
+          ],
+          [
+            20143478,
+            20143634
+          ],
+          [
+            20144488,
+            20144560
+          ],
+          [
+            20144638,
+            20144750
+          ]
+        ],
+        "utr5": [
+          [
+            20144751,
+            20144863
+          ]
+        ],
+        "utr3": [
+          [
+            20140647,
+            20140871
+          ]
+        ]
+      },
+      "GL11": {
+        "gene_id": "LOC_Os11g05930",
+        "transcript_id": "LOC_Os11g05930.1",
+        "strand": "+",
+        "gene_start": 2788996,
+        "gene_end": 2793735,
+        "cds": [
+          [
+            2789007,
+            2789214
+          ],
+          [
+            2789363,
+            2789524
+          ],
+          [
+            2790647,
+            2790777
+          ],
+          [
+            2791062,
+            2791175
+          ],
+          [
+            2791493,
+            2791649
+          ],
+          [
+            2791767,
+            2792190
+          ],
+          [
+            2792428,
+            2793220
+          ],
+          [
+            2793372,
+            2793482
+          ]
+        ],
+        "utr5": [
+          [
+            2789002,
+            2789006
+          ]
+        ],
+        "utr3": [
+          [
+            2793483,
+            2793735
+          ]
+        ]
+      }
+    },
+    "go_top6_r_phyper_cross_check_p": [
+      4.52604e-06,
+      1.93588e-05,
+      2.87473e-05,
+      0.000618323,
+      0.00115916,
+      0.0014151
+    ]
+  }
+}
